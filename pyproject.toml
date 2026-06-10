@@ -14,6 +14,11 @@ dependencies = [
     "wireviz>=0.4.1",
 ]
 
+[tool.uv.sources]
+# Fork integration: use the local refactored WireViz fork (dev branch) instead
+# of the stock PyPI release, so the GUI renders our custom harness features.
+wireviz = { path = "../wireviz", editable = true }
+
 [dependency-groups]
 dev = [
     "pyinstaller>=6.18.0",
