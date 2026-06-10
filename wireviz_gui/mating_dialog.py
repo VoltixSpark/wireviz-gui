@@ -4,7 +4,7 @@ import tkinter.ttk as ttk
 from tkinter.messagebox import showerror
 from typing import Callable, Optional
 
-from wireviz.wireviz import Harness
+from wireviz.wv_harness import Harness
 
 from wireviz_gui._base import BaseFrame, HeadLabel, NormButton, NormLabel
 

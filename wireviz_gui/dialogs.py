@@ -5,9 +5,15 @@ import webbrowser
 from tkinter.messagebox import showerror
 from typing import Callable, Optional
 
-from wireviz.wireviz import Harness
-from wireviz.wv_colors import _color_full
-from wireviz.wv_helper import awg_equiv_table, mm2_equiv_table
+from wireviz.wv_harness import Harness
+from wireviz.wv_colors import known_colors
+from wireviz.wv_utils import awg_equiv_table, mm2_equiv_table
+
+# Fork compatibility: the refactored wireviz replaced the old
+# `_color_full` ({'BK': 'black', ...}) map with a richer `known_colors`
+# dict of KnownColor(html, code_de, full_en, full_de) tuples. Rebuild the
+# abbreviation -> English-name map the color dropdown expects.
+_color_full = {code: kc.full_en for code, kc in known_colors.items()}
 
 from wireviz_gui._base import AlertLabel, BaseFrame, HeadLabel, NormButton, NormLabel
 from wireviz_gui.images import logo
